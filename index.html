@@ -1,0 +1,13 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Un regalo</title></head>
+<body style="margin:0;background:#2f55e0;color:#fff;font:18px system-ui;display:grid;place-items:center;height:100vh;text-align:center"><p id="m">Preparando tu regalo…</p>
+<script>(async()=>{const m=document.getElementById('m');try{
+let k=(location.hash.match(/^#k=([\w-]+)/)||[])[1];try{k?localStorage.setItem('k24',k):k=localStorage.getItem('k24')}catch{}
+if(!k){m.textContent='Abre el enlace completo para ver tu regalo.';return}
+const r=await fetch('d.bin');if(!r.ok)throw 0;const t=+r.headers.get('content-length'),L=r.body.getReader(),q=[];let n=0;
+for(;;){const{done,value}=await L.read();if(done)break;q.push(value);n+=value.length;if(t)m.textContent='Preparando tu regalo… '+Math.min(99,Math.round(n/t*100))+'%'}
+const b=new Uint8Array(await new Blob(q).arrayBuffer()),raw=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const K=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']),d=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},K,b.slice(12));
+const h=new DataView(d).getUint32(0,true),j=JSON.parse(new TextDecoder().decode(new Uint8Array(d,4,h)));let o=4+h,H=j.html;
+for(const[p,y,s]of j.f){H=H.split(p).join(URL.createObjectURL(new Blob([new Uint8Array(d,o,s)],{type:y})));o+=s}
+if(location.hash.startsWith('#k='))history.replaceState(null,'',location.pathname);
+document.open();document.write(H);document.close()}catch(e){m.textContent='No se pudo abrir. Revisa tu conexión y vuelve a tocar el enlace.'}})()</script></body></html>
