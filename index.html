@@ -2,7 +2,7 @@
 <body style="margin:0;background:#2f55e0;color:#fff;font:18px system-ui;display:grid;place-items:center;height:100vh;text-align:center"><p id="m">Preparando tu regalo…</p>
 <script>(async()=>{const m=document.getElementById('m');try{
 let k=(location.hash.match(/^#k=([\w-]+)/)||[])[1];try{k?localStorage.setItem('k24',k):k=localStorage.getItem('k24')}catch{}
-if(!k){m.textContent='Abre el enlace completo para ver tu regalo.';return}
+if(!k){m.textContent='Abre el enlace completo para ver tu regalo.';addEventListener('hashchange',()=>location.reload());return}
 const r=await fetch('d.bin');if(!r.ok)throw 0;const t=+r.headers.get('content-length'),L=r.body.getReader(),q=[];let n=0;
 for(;;){const{done,value}=await L.read();if(done)break;q.push(value);n+=value.length;if(t)m.textContent='Preparando tu regalo… '+Math.min(99,Math.round(n/t*100))+'%'}
 const b=new Uint8Array(await new Blob(q).arrayBuffer()),raw=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
